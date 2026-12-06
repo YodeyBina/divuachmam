@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b5c"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap"><title>דיווח מע"מ – סורק קבלות</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧾</text></svg>">
+<style>
+:root{--bg:#e6ecec;--sheet:#f8faf9;--ink:#13232a;--mut:#56696f;--line:#c9d6d7;--pri:#0b6b5c;--on:#fff;--hi:#f6d65c;--bad:#b4372b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1619;--sheet:#152227;--ink:#e5eeee;--mut:#8ea4aa;--line:#26393f;--pri:#46c2aa;--on:#04201a;--hi:#a58a1c;--bad:#ef8a7e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Heebo,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,.big,.stats b,.amt b{font-family:'Secular One',Heebo,sans-serif;font-weight:400}
+header{padding:calc(16px + env(safe-area-inset-top)) 20px 4px;max-width:720px;margin:0 auto}
+header h1{font-size:20px;margin:0}
+main{max-width:720px;margin:0 auto;padding:8px 16px 120px}
+nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;gap:4px;background:var(--sheet);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:200px;display:grid;justify-items:center;gap:2px;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:6px;border-radius:12px;cursor:pointer}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--pri);background:color-mix(in srgb,var(--pri) 13%,transparent);font-weight:700}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:17px}
+.hero{text-align:center;padding-top:10px}
+#sum{display:grid;gap:2px;justify-items:center;margin:6px 0 26px}
+.k{color:var(--mut);font-size:14px}
+.big{font-size:46px;line-height:1.15}.big mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit;padding:0 8px}
+.shutter{display:grid;place-items:center;width:128px;height:128px;margin:0 auto 10px;border-radius:50%;background:var(--pri);color:var(--on);cursor:pointer;box-shadow:0 0 0 9px color-mix(in srgb,var(--pri) 18%,transparent);transition:transform .15s}
+.shutter:active{transform:scale(.96)}.shutter svg{width:50px;height:50px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round}
+.acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.b{display:inline-block;background:var(--pri);color:var(--on);border:0;border-radius:99px;padding:10px 20px;font:inherit;font-weight:500;cursor:pointer;margin:2px}
+.b.l{background:transparent;color:var(--pri);box-shadow:inset 0 0 0 1.5px var(--pri)}.b.r{background:var(--bad);color:var(--on)}
+label.f{display:block;font-size:13px;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.stats div{background:var(--sheet);padding:10px 4px;text-align:center}.stats span{display:block;font-size:12px;color:var(--mut)}.stats b{font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.row:hover{border-color:var(--pri)}.row small{display:block;color:var(--mut);font-size:13px}.amt{text-align:left}.amt b{font-size:18px}
+.amt .chip{display:inline-block;background:color-mix(in srgb,var(--hi) 40%,transparent);color:var(--ink);border:0;padding:0 8px;font-size:12px}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:2px;font-size:14px}
+.chip i{cursor:pointer;color:var(--bad);font-style:normal;margin-inline-start:6px}
+.empty{text-align:center;padding:40px 12px;color:var(--mut)}.empty b{display:block;color:var(--ink);font:400 19px 'Secular One',Heebo,sans-serif;margin-bottom:4px}
+dialog{width:min(560px,calc(100vw - 20px));max-height:94vh;border:0;background:transparent;padding:0;color:var(--ink);overflow:visible}
+dialog::backdrop{background:#0a1214b8;backdrop-filter:blur(2px)}
+dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}.shutter{transition:none}}
+.slip{background:var(--sheet);border-radius:8px 8px 0 0;padding:18px;max-height:calc(94vh - 12px);overflow:auto}
+.slip h2{margin:0 0 12px;font-size:21px}
+.slip input{background:transparent;border:0;border-bottom:1.5px dashed var(--line);border-radius:0;padding:6px 2px}
+.slip input:focus{outline:0;border-bottom:1.5px solid var(--pri);box-shadow:0 1px 0 var(--pri)}
+.tear{height:10px;background:linear-gradient(135deg,var(--sheet) 5px,transparent 0) 0 0/10px 10px repeat-x,linear-gradient(225deg,var(--sheet) 5px,transparent 0) 0 0/10px 10px repeat-x}
+.hm{background:color-mix(in srgb,var(--hi) 35%,transparent);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;display:none;z-index:99;max-width:90vw;font-size:15px}
+.mut{color:var(--mut);font-size:14px}img.pv{max-width:100%;max-height:240px;border-radius:6px;display:block;margin:0 auto 12px}
+pre{direction:ltr;text-align:left;background:var(--bg);padding:10px;border-radius:8px;overflow:auto;font-size:12px;max-height:240px}
+textarea{min-height:150px;direction:ltr;text-align:left}summary{cursor:pointer;color:var(--pri)}
+</style>
+</head>
+<body>
+<header><h1>דיווח מע"מ</h1></header>
+<main>
+<section id="scan" class="sec on"><div class="hero"><div id="sum"></div>
+ <label class="shutter" tabindex="0" aria-label="צלם קבלה"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" id="cam" accept="image/*" capture="environment" hidden></label>
+ <b>צלם קבלה</b>
+ <div class="acts"><label class="b l">בחר מהגלריה<input type="file" id="gal" accept="image/*" multiple hidden></label><button class="b l" id="man">הזנה ידנית</button><button class="b l" id="paste">הדבקת שורות</button></div>
+ <p class="mut" id="stat"></p><p class="mut">חילוץ נתונים: <b id="modeTxt"></b>. אפשר לשנות בהגדרות.</p></div></section>
+<section id="recs" class="sec">
+ <div class="card">
+  <div class="grid">
+   <label class="f">סינון לפי חודש דיווח<select id="flt"></select></label>
+   <label class="f">חיפוש (ספק, סוג, אסמכתא)<input id="q" type="search"></label>
+   <label class="f">ייצוא לאקסל<select id="expSel">
+    <option value="all">הכל</option><option value="month">החודש</option><option value="prev">החודש הקודם</option>
+    <option value="2m">החודשיים האחרונים</option><option value="year">השנה</option><option value="pyear">השנה הקודמת</option><option value="shown">מה שמוצג כעת</option></select></label>
+  </div>
+  <button class="b g" id="exp">הורד אקסל מעוצב</button>
+  <label class="b l">שחזור מגיבוי<input type="file" id="imp" accept=".json" hidden></label>
+  <button class="b l" id="zip">הורד תמונות (ZIP)</button><button class="b l" id="ref">רענן מהגיליון</button><button class="b l" id="bak">גיבוי</button><p class="mut" id="syncst"></p>
+ </div>
+ <div id="list"></div><p class="mut">לחיצה על קבלה פותחת עריכה.</p>
+</section>
+<section id="set" class="sec">
+ <div class="card"><h3>חילוץ נתונים</h3>
+  <div class="grid">
+   <label class="f">שיטה<select id="mode"><option value="ai">בינה מלאכותית (Gemini)</option><option value="ocr">OCR רגיל (בדפדפן, בלי AI)</option></select></label>
+   <label class="f">מפתח Gemini API<input id="key" type="password" autocomplete="off"></label>
+   <label class="f">שם המודל (חופשי)<input id="model" dir="ltr" placeholder="gemini-2.5-flash-lite"></label>
+   <label class="f">אחוז מע"מ<input id="vat" type="number" step="0.1"></label>
+  </div>
+  <p class="mut">המפתח נשמר רק בדפדפן הזה (localStorage) ונשלח רק לגוגל. אפשר לקבל מפתח חינמי ב-aistudio.google.com.</p>
+ </div>
+ <div class="card"><h3>הוצאות מוכרות לפי אחוז</h3><div id="map"></div>
+  <div class="grid" style="margin-top:8px"><input id="newPct" type="number" placeholder="אחוז חדש (למשל 66)"><button class="b l" id="addPct">הוסף אחוז</button></div></div>
+ <div class="card"><h3>אמצעי תשלום</h3><div id="pays"></div><div class="grid" style="margin-top:8px"><input id="newPay" placeholder="אמצעי חדש"><button class="b l" id="addPay">הוסף</button></div></div>
+ <div class="card"><h3>סנכרון ל-Google Sheets (אופציונלי)</h3>
+  <p class="mut">הגיליון הוא מקור האמת: האתר מושך ממנו נתונים בכל כניסה, וכותב אליו הוספות, עריכות ומחיקות. הדבק את הקוד ב-Apps Script (במקום הקוד הקודם), מלא TOKEN ו-SHEET_ID, פרסם כ-Web App (Execute as: Me, Access: Anyone), ובכל שינוי קוד בחר Deploy ← Manage deployments ← New version. הדבק כאן את הכתובת. בחיבור הראשון קבלות שנשמרו מקומית יועלו לגיליון.</p>
+  <div class="grid"><label class="f">כתובת Web App<input id="hook" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></label>
+  <label class="f">סיסמת סנכרון (TOKEN)<input id="token" type="password"></label></div>
+  <details><summary>הצג קוד Apps Script</summary><pre id="code"></pre><button class="b l" id="cp">העתק קוד</button></details>
+ </div>
+</section>
+</main>
+<nav><button data-t="scan" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>סריקה</button><button data-t="recs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>קבלות</button><button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>הגדרות</button></nav>
+<dialog id="dlg"></dialog><div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const rnd=n=>Math.round(n*100)/100,toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',4000)};
+const DEF={mode:'ai',key:'',model:'gemini-2.5-flash-lite',vat:18,hook:'',token:'',pays:['מזומן','אשראי','העברה בנקאית',"צ'ק",'אפליקציה'],map:{25:['דלק','חשמל'],33:[],40:[],80:['ביגוד']}};
+let cfg={...DEF,...JSON.parse(localStorage.vatcfg||'{}')};const save=()=>localStorage.vatcfg=JSON.stringify(cfg);
+
+/* ---------- IndexedDB ---------- */
+const idb=new Promise((ok,no)=>{const q=indexedDB.open('vat',1);q.onupgradeneeded=()=>{q.result.createObjectStore('rows',{keyPath:'id'});q.result.createObjectStore('imgs')};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=async(st,mode,fn)=>{const d=await idb;return new Promise((ok,no)=>{const t=d.transaction(st,mode),r=fn(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
+const allRows=()=>tx('rows','readonly',s=>s.getAll()),putRow=r=>tx('rows','readwrite',s=>s.put(r)),delRow=id=>Promise.all([tx('rows','readwrite',s=>s.delete(id)),tx('imgs','readwrite',s=>s.delete(id))]);
+const putImg=(id,b)=>tx('imgs','readwrite',s=>s.put(b,id)),getImg=id=>tx('imgs','readonly',s=>s.get(id));
+
+/* ---------- Calculations (same logic as the Apps Script) ---------- */
+const lookupPct=t=>{t=String(t||'').trim();for(const p in cfg.map)if(cfg.map[p].includes(t))return +p;return 0};
+function calc(r,from){
+  const q=cfg.vat/100;let t=+r.total||0,n=+r.net||0,v=+r.vat||0;
+  if(from==='net'){v=n*q;t=n+v}else if(from==='vat'){n=v/q;t=n+v}else{n=t/(1+q);v=t-n}
+  r.total=rnd(t);r.net=rnd(n);r.vat=rnd(v);
+  const p=parseFloat(r.pct);
+  if(p>0){r.hmNet=rnd(n*p/100);r.hmVat=rnd(v*p/100);r.hmTot=rnd(t*p/100)}else r.hmNet=r.hmVat=r.hmTot='';
+  return r;
+}
+const newRec=o=>{const r={id:crypto.randomUUID(),date:'',ref:'',pay:'',type:'',supplier:'',total:'',net:'',vat:'',pct:'',notes:'',link:'',reportDate:new Date().toISOString(),...o};
+  r.month=MONTHS[new Date(r.reportDate).getMonth()];if(!r.pct)r.pct=lookupPct(r.type)||'';return calc(r)};
+const normDate=s=>{s=String(s||'');if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(!m)return'';let y=+m[3];if(y<100)y+=2000;return`${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`};
+const fmtD=s=>s?s.split('-').reverse().join('/'):'';
+
+/* ---------- Image + extraction ---------- */
+async function shrink(f){const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*s;c.height=bm.height*s;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+const PROMPT="אתה מומחה לניתוח קבלות. חלץ את הנתונים מהקבלה והחזר שורה אחת בלבד בפורמט הבא, מופרד ב-'|':\nתאריך (DD/MM/YYYY) | אסמכתא | אמצעי תשלום | סוג הוצאה | שם ספק | סה\"כ (מספר בלבד)\n\nכללים:\n- השב בעברית בלבד.\n- אמצעי תשלום: מזומן / אשראי / העברה בנקאית / צ'ק / אפליקציה.\n- סוג הוצאה: קטגוריה ברורה כגון דלק / חשמל / מים / ביגוד / ריהוט / מזון / תוכנה / ציוד משרדי / תקשורת / שיווק / ייעוץ / נסיעות.\n- שם ספק: לפי מה שרשום בקבלה.\n- שדה חסר – השאר ריק אך שמור את ה-'|'.\n- החזר את שורת הנתונים בלבד. ללא טקסט לפני או אחרי.\nדגשים לזיהוי:\n1. סוג הוצאה: רוב הקבלות הן של 'דלק'. אם מופיעה המילה 'בנזין', סווג כ'דלק'.\n2. אמצעי תשלום: אם מופיעה המילה 'שבא', סווג כ'אשראי'.\n3. אסמכתא: חלץ מספר המופיע תחת הכותרות 'מספר עסקה', 'מספר קבלה' או 'אסמכתא'. אם מופיע מספר מזהה ייחודי ללא כותרת ברורה, השתמש בו כאסמכתא.";
+async function viaAI(blob){
+  if(!cfg.key)throw Error('חסר מפתח API – הגדר בהגדרות או עבור ל-OCR');
+  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model||DEF.model)}:generateContent?key=${encodeURIComponent(cfg.key)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:PROMPT},{inline_data:{mime_type:'image/jpeg',data:await b64(blob)}}]}]})});
+  const j=await res.json().catch(()=>({}));
+  if(res.status===429)throw Error('מכסת ה-API מלאה. אפשר להמשיך בהזנה ידנית או לעבור ל-OCR בהגדרות');
+  if(!res.ok)throw Error('שגיאת API '+res.status+': '+(j.error?.message||''));
+  const txt=(j.candidates?.[0]?.content?.parts?.[0]?.text||'').replace(/```[a-z]*\n?/gi,'').replace(/```/g,'');
+  const line=txt.split('\n').find(l=>l.includes('|'));if(!line)throw Error('לא התקבלו נתונים מהמודל');
+  const p=line.split('|').map(x=>x.trim());
+  return{date:normDate(p[0]),ref:p[1]||'',pay:p[2]||'',type:p[3]||'',supplier:p[4]||'',total:parseFloat(String(p[5]).replace(/,/g,''))||''};
+}
+async function viaOCR(blob){
+  if(!window.Tesseract)throw Error('ספריית OCR לא נטענה (בדוק חיבור לאינטרנט)');
+  const w=await Tesseract.createWorker('heb+eng');const{data}=await w.recognize(blob);await w.terminate();
+  const T=data.text,L=T.split('\n').map(s=>s.trim()).filter(Boolean),o={};
+  o.date=normDate(T);
+  const nums=s=>(s.match(/\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2}/g)||[]).map(x=>parseFloat(x.replace(/,/g,'')));
+  let tl=L.filter(l=>/סה["״']?כ|לתשלום|סכום|total/i.test(l)).flatMap(nums);
+  if(!tl.length)tl=nums(T);if(tl.length)o.total=Math.max(...tl);
+  const m=T.match(/(?:אסמכתא|עסקה|קבלה|חשבונית|מס['׳]?)\D{0,15}(\d{4,})/);if(m)o.ref=m[1];
+  o.pay=/שבא|אשראי|visa|ויזה|master/i.test(T)?'אשראי':/מזומן/.test(T)?'מזומן':'';
+  if(/דלק|בנזין/.test(T))o.type='דלק';
+  o.supplier=(L.find(l=>/[א-תa-z]{3,}/i.test(l))||'').slice(0,40);
+  return o;
+}
+
+/* ---------- Webhook sync to Google Sheets ---------- */
+const pendDel=()=>JSON.parse(localStorage.vatdel||'[]');
+const post=b=>fetch(cfg.hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:cfg.token,...b})});
+const rowArr=r=>[r.date,r.ref,r.pay,r.type,r.supplier,r.net,r.vat,r.total,r.pct,r.hmNet,r.hmVat,r.hmTot,r.month,r.reportDate,'',r.notes];
+async function syncRow(r,blob,action='add'){
+  if(!cfg.hook)return;
+  try{
+    if(action==='delete')await post({action,id:r.id});
+    else{r.dirty=true;await putRow(r);await post({action,id:r.id,row:rowArr(r),image:blob?await b64(blob):'',name:fmtD(r.date).replace(/\//g,'-')+' '+r.id.slice(0,4)});r.dirty=false;await putRow(r)}
+    setTimeout(pull,2500);
+  }catch(e){toast('השליחה לגיליון נכשלה, תישלח בכניסה הבאה');if(action==='delete')localStorage.vatdel=JSON.stringify([...pendDel(),r.id])}
+}
+const fromSheet=(x,l)=>{const v=x.v,n=k=>v[k]===''||v[k]==null?'':+v[k]||0,d=new Date(v[13]);
+  const r={id:x.id,date:normDate(v[0]),ref:String(v[1]??''),pay:v[2]||'',type:v[3]||'',supplier:v[4]||'',net:n(5),vat:n(6),total:n(7),pct:n(8),hmNet:n(9),hmVat:n(10),hmTot:n(11),month:v[12]||'',
+    reportDate:isNaN(d)?(l?.reportDate||new Date().toISOString()):d.toISOString(),link:x.link||'',notes:v[15]||'',dirty:false};
+  if(!r.month)r.month=MONTHS[new Date(r.reportDate).getMonth()];return r};
+let pulling=false;
+async function pull(){
+  if(!cfg.hook||pulling)return;pulling=true;
+  try{
+    for(const id of pendDel())await post({action:'delete',id});localStorage.vatdel='[]';
+    const j=await(await fetch(cfg.hook+'?token='+encodeURIComponent(cfg.token))).json();
+    if(j.error)throw Error('סיסמת הסנכרון שגויה');
+    const loc=await allRows(),ids=new Set(j.rows.map(x=>x.id)),first=localStorage.vatlinked!==cfg.hook;
+    for(const x of j.rows){const l=loc.find(r=>r.id===x.id);if(l&&l.dirty)await syncRow(l,null,'update');else await putRow(fromSheet(x,l))}
+    for(const l of loc)if(!ids.has(l.id)){if(l.dirty||first)await syncRow(l,await getImg(l.id),'add');else await delRow(l.id)}
+    localStorage.vatlinked=cfg.hook;localStorage.vatsync=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){toast('אין חיבור לגיליון, מוצגים נתונים מקומיים ('+e.message+')')}
+  pulling=false;await render();$('#syncst').textContent=localStorage.vatsync?'סונכרון אחרון: '+localStorage.vatsync:'';
+}
+
+/* ---------- Review / edit dialog ---------- */
+const FIELDS=[['date','תאריך קבלה','date'],['ref','אסמכתא','text'],['pay','אמצעי תשלום','text','pays'],['type','סוג הוצאה','text','types'],['supplier','ספק','text','sups'],['total','סה"כ כולל מע"מ','number'],['net','ללא מע"מ','number'],['vat','מע"מ','number'],['pct','אחוז ה.מ','number'],['notes','הערות','text'],['link','קישור לקבלה','text']];
+async function review(r,blob,isNew){
+  const rows=await allRows(),u=k=>[...new Set(rows.map(x=>x[k]).filter(Boolean))].sort();
+  const lists={pays:[...new Set([...cfg.pays,...u('pay')])],types:[...new Set([...Object.values(cfg.map).flat(),...u('type')])],sups:u('supplier')};
+  const url=blob||(!isNew&&await getImg(r.id));const src=url?URL.createObjectURL(url):'';
+  const d=$('#dlg');
+  d.innerHTML=`<div class="slip"><h2>${isNew?'קבלה חדשה':'עריכת קבלה'}</h2>${src?`<img class="pv" src="${src}">`:''}<div class="grid">${FIELDS.map(([k,l,t,li])=>`<label class="f">${l}<input id="f_${k}" type="${t}" ${t==='number'?'step="0.01"':''} ${li?`list="dl_${li}"`:''} value="${esc(r[k])}"></label>`).join('')}</div>
+  ${Object.entries(lists).map(([k,v])=>`<datalist id="dl_${k}">${v.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('')}
+  <div class="hm" id="hm"></div><p class="mut" id="hint"></p>
+  <div style="margin-top:10px"><button class="b g" id="ok">${isNew?'אשר ושמור':'שמור'}</button> ${isNew?'<button class="b l" id="skip">דלג</button>':'<button class="b r" id="del">מחק</button><button class="b l" id="cls">סגור</button>'}</div></div><div class="tear"></div>`;
+  const hm=()=>{$('#hm').innerHTML=`<span>ה.מ ללא מע"מ: <b>${r.hmNet===''?'—':r.hmNet}</b></span><span>ה.מ מע"מ: <b>${r.hmVat===''?'—':r.hmVat}</b></span><span>סה"כ מוכר: <b>${r.hmTot===''?'—':r.hmTot}</b></span>`};hm();
+  const fill=ex=>['total','net','vat','pct'].forEach(k=>{if(k!==ex)$('#f_'+k).value=r[k]});
+  d.oninput=e=>{const k=e.target.id.slice(2);r[k]=e.target.value;
+    if(k==='type'){const p=lookupPct(r.type);r.pct=p||'';$('#hint').textContent=p?`לפי ההגדרות: ${p}% הוצאה מוכרת`:''}
+    if(['total','net','vat'].includes(k)||k==='type'||k==='pct')calc(r,['net','vat'].includes(k)?k:'total');
+    fill(k);hm()};
+  if(!d.open)d.showModal();
+  return new Promise(res=>{
+    const done=()=>{d.close();src&&URL.revokeObjectURL(src);res()};
+    $('#ok').onclick=async()=>{if(isNew&&r.ref&&rows.some(x=>x.ref===r.ref&&x.supplier===r.supplier)&&!confirm('כבר קיימת קבלה עם אותה אסמכתא ואותו ספק. לשמור בכל זאת?'))return;calc(r,'total');r.date=normDate(r.date)||r.date;await putRow(r);if(blob)await putImg(r.id,blob);await syncRow(r,blob,isNew?'add':'update');toast('נשמר ✔');done();render()};
+    if(isNew)$('#skip').onclick=done;else{$('#cls').onclick=done;$('#del').onclick=async()=>{if(confirm('למחוק את הקבלה?')){await delRow(r.id);await syncRow({id:r.id},null,'delete');done();render()}}}
+    d.oncancel=done;
+  });
+}
+
+/* ---------- Scan queue ---------- */
+let Q=[],busy=false;
+async function pump(){
+  if(busy||!Q.length)return;busy=true;
+  while(Q.length){
+    $('#stat').textContent=`⏳ מעבד… נותרו ${Q.length}`;let o={},blob=null;
+    try{blob=await shrink(Q.shift());o=cfg.mode==='ai'?await viaAI(blob):await viaOCR(blob)}catch(e){toast('⚠️ '+e.message)}
+    await review(newRec(o),blob,true);
+  }
+  $('#stat').textContent='';busy=false;
+}
+const addFiles=fs=>{Q.push(...fs);pump()};
+$('#cam').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('#gal').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('#man').onclick=()=>review(newRec({date:new Date().toISOString().slice(0,10)}),null,true);
+
+/* ---------- Records list ---------- */
+const fm=n=>Number(n||0).toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2});let ROWS=[];
+async function render(){
+  ROWS=(await allRows()).sort((a,b)=>b.reportDate.localeCompare(a.reportDate));
+  const keys=[...new Set(ROWS.map(r=>r.reportDate.slice(0,7)))],cur=$('#flt').value||'all';
+  $('#flt').innerHTML='<option value="all">הכל</option>'+keys.map(k=>`<option value="${k}">${MONTHS[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join('');$('#flt').value=keys.includes(cur)?cur:'all';
+  const v=shown();
+  const s=k=>rnd(v.reduce((a,r)=>a+(+r[k]||0),0)),mk=new Date().toISOString().slice(0,7),cm=ROWS.filter(r=>r.reportDate.slice(0,7)===mk),sm=k=>rnd(cm.reduce((a,r)=>a+(+r[k]||0),0));
+  $('#sum').innerHTML=`<span class="k">מע"מ מוכר ל${MONTHS[new Date().getMonth()]}</span><b class="big"><mark>₪${fm(sm('hmVat'))}</mark></b><span class="k">${cm.length} קבלות, הוצאות ב-₪${fm(sm('total'))}</span>`;
+  $('#list').innerHTML=(v.length?`<div class="stats"><div><span>קבלות</span><b>${v.length}</b></div><div><span>סה"כ</span><b>${fm(s('total'))}</b></div><div><span>מוכר</span><b>${fm(s('hmTot'))}</b></div><div><span>מע"מ מוכר</span><b>${fm(s('hmVat'))}</b></div></div>`:'')+(v.map(r=>`<div class="row" tabindex="0" role="button" data-id="${r.id}"><div><b>${esc(r.supplier)||'ללא ספק'}</b><small>${fmtD(r.date)} ${esc(r.type)}</small></div><div class="amt"><b>₪${fm(r.total)}</b>${r.pct?`<small class="chip">${r.pct}% מוכר, מע"מ ₪${fm(r.hmVat)}</small>`:''}</div></div>`).join('')||'<div class="empty"><b>אין עדיין קבלות</b>צלם קבלה בלשונית "סריקה" והיא תופיע כאן.</div>');
+  $('#modeTxt').textContent=cfg.mode==='ai'?'AI – '+(cfg.model||DEF.model):'OCR רגיל';
+}
+const shown=()=>{const f=$('#flt').value,q=$('#q').value.trim().toLowerCase();return ROWS.filter(r=>(f==='all'||r.reportDate.slice(0,7)===f)&&(!q||[r.supplier,r.type,r.ref,r.notes].join(' ').toLowerCase().includes(q)))};
+$('#q').oninput=render;
+$('#flt').onchange=render;
+$('#list').onclick=e=>{const tr=e.target.closest('.row');if(tr)review({...ROWS.find(r=>r.id===tr.dataset.id)},null,false)};
+
+/* ---------- Excel export (formatted like the original workbook) ---------- */
+function filterExport(t){
+  const n=new Date(),Y=n.getFullYear(),M=n.getMonth()+1,p=new Date(Y,M-2,1);
+  const ym=d=>[+d.reportDate.slice(0,4),+d.reportDate.slice(5,7)];
+  const f={all:()=>true,shown:r=>shown().includes(r),month:r=>{const[y,m]=ym(r);return y===Y&&m===M},prev:r=>{const[y,m]=ym(r);return y===p.getFullYear()&&m===p.getMonth()+1},
+    '2m':r=>{const[y,m]=ym(r);return(y===Y&&m===M)||(y===p.getFullYear()&&m===p.getMonth()+1)},year:r=>ym(r)[0]===Y,pyear:r=>ym(r)[0]===Y-1}[t];
+  return ROWS.filter(f).sort((a,b)=>a.reportDate.localeCompare(b.reportDate));
+}
+async function exportXlsx(){
+  const t=$('#expSel').value,rows=filterExport(t);if(!rows.length)return toast('אין נתונים לתקופה הנבחרת');
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('גיליון1',{views:[{rightToLeft:true}]}),ws2=wb.addWorksheet('גיליון2');
+  const H=['תאריך','אסמכתא','אמצעי תשלום','סוג ההוצאה','שם הספק','ללא מע"מ','מע"מ','סה"כ','אחוז ה.מ','ה.מ ללא מע"מ','ה.מ מע"מ','סה"כ הוצאה מוכרת','חודש דיווח','תאריך דיווח','קבלה','הערות'];
+  const W=[11.88,12.5,14.38,13.13,24.13,12,10.38,8.88,12.75,14.88,11.5,18.88,12.63,16,12.63,31.75],HID=[3,6,7,8,9,10,11];
+  const ILS='[$ ₪]#,##0.00',center={horizontal:'center'};
+  H.forEach((h,i)=>{const c=ws.getCell(1,i+1);c.value=h;c.font={name:'Aharoni',size:14};c.alignment=center;const col=ws.getColumn(i+1);col.width=W[i];col.hidden=HID.includes(i+1)});
+  const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+  rows.forEach((r,i)=>{
+    const v=[r.date?D(r.date):'',r.ref,r.pay,r.type,r.supplier,r.net,r.vat,r.total,r.pct===''?null:+r.pct,r.hmNet===''?null:r.hmNet,r.hmVat===''?null:r.hmVat,r.hmTot===''?null:r.hmTot,r.month,new Date(r.reportDate),r.link?{text:'קישור',hyperlink:r.link}:'',r.notes];
+    v.forEach((x,j)=>{const c=ws.getCell(i+2,j+1);c.value=x;c.font={name:'Arial',size:10,...(j===14&&r.link?{color:{argb:'FF0000FF'},underline:true}:{})};c.alignment=center;
+      c.numFmt=j===0?'dd/mm/yyyy':[5,6,7,9,10,11].includes(j)?ILS:j===8?'0"%"':j===13?'dd/mm/yyyy hh:mm':j===1?'@':'General'});
+  });
+  ws.autoFilter='A1:P1';
+  const dv=(rng,f)=>ws.dataValidations.add(rng,{type:'list',allowBlank:true,formulae:[f]});
+  dv('M2:M991','"'+MONTHS.join(',')+'"');dv('C2:C991',"'גיליון2'!$B$1:$B$1000");dv('D2:D991',"'גיליון2'!$C$1:$C$1000");dv('E2:E991',"'גיליון2'!$D$1:$D$1000");dv('I2:I991',"'גיליון2'!$E$1:$E$1000");
+  /* sheet 2: % -> types (cols A,F,G,H,...) and dropdown lists (B,C,D,E) */
+  const all=await allRows(),uq=k=>[...new Set(all.map(r=>r[k]).filter(Boolean))].sort();
+  const cols=[1,6,7,8,9,10,11,12,13,14],pcts=Object.keys(cfg.map).map(Number).sort((a,b)=>a-b);
+  pcts.slice(0,cols.length).forEach((p,i)=>{ws2.getCell(1,cols[i]).value=p;cfg.map[p].forEach((ty,j)=>ws2.getCell(j+2,cols[i]).value=ty)});
+  [[2,[...new Set([...cfg.pays,...uq('pay')])].sort()],[3,uq('type')],[4,uq('supplier')],[5,[...new Set(all.map(r=>+r.pct).filter(Boolean))].sort((a,b)=>a-b)]].forEach(([c,a])=>a.forEach((x,j)=>ws2.getCell(j+1,c).value=x));
+  ws2.eachRow(r=>r.eachCell(c=>{c.font={name:'Arial',size:10};c.alignment=center}));
+  const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  a.download='דיווחי מעמ '+({all:'הכל',shown:'תצוגה'}[t]||t)+' '+new Date().toISOString().slice(0,10)+'.xlsx';a.click();toast('הקובץ הורד – אפשר להעלות לדרייב ולפתוח כ-Google Sheets');
+}
+$('#exp').onclick=()=>exportXlsx().catch(e=>toast('שגיאת ייצוא: '+e.message));
+
+/* ---------- Receipt images ZIP (year/month folders, like the Drive layout) ---------- */
+$('#zip').onclick=async()=>{
+  const rows=filterExport($('#expSel').value),z=new JSZip();let n=0;
+  for(const r of rows){const b=await getImg(r.id);if(!b)continue;n++;
+    z.file(`קבלות מע"מ/${r.reportDate.slice(0,4)}/${r.month}/${fmtD(r.date).replace(/\//g,'-')||'ללא תאריך'} ${r.ref||r.id.slice(0,4)}.jpg`,b)}
+  if(!n)return toast('אין תמונות בטווח שנבחר');
+  const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));a.download='תמונות קבלות.zip';a.click();toast(n+' תמונות הורדו');
+};
+/* ---------- Paste several receipts as text lines (same format as the Telegram bot) ---------- */
+$('#paste').onclick=()=>{
+  const d=$('#dlg');d.innerHTML=`<div class="slip"><h2>הדבקת קבלות</h2><p class="mut">שורה לכל קבלה:<br>תאריך | אסמכתא | אמצעי תשלום | סוג הוצאה | ספק | סה"כ | הערות</p><textarea id="pt" placeholder="22/03/2026 | 12345 | אשראי | דלק | פז | 250"></textarea><div style="margin-top:10px"><button class="b" id="pok">הוסף קבלות</button><button class="b l" id="pcl">סגור</button></div></div><div class="tear"></div>`;
+  d.showModal();$('#pcl').onclick=()=>d.close();
+  $('#pok').onclick=async()=>{let n=0;
+    for(const l of $('#pt').value.split('\n').filter(x=>x.includes('|'))){const p=l.split('|').map(x=>x.trim());
+      const r=newRec({date:normDate(p[0]),ref:p[1]||'',pay:p[2]||'',type:p[3]||'',supplier:p[4]||'',total:parseFloat(p[5])||'',notes:p[6]||''});
+      await putRow(r);await syncRow(r,null);n++}
+    d.close();toast(n?n+' קבלות נוספו':'לא נמצאו שורות תקינות');render()};
+};
+/* ---------- Backup ---------- */
+$('#bak').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({rows:await allRows(),cfg:{...cfg,key:''}})],{type:'application/json'}));a.download='vat-backup.json';a.click()};
+$('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());for(const r of j.rows)await putRow(r);cfg={...cfg,...j.cfg,key:cfg.key};save();toast('שוחזר ✔ (תמונות לא כלולות בגיבוי)');render();drawSet()}catch(x){toast('קובץ לא תקין')}e.target.value=''};
+
+/* ---------- Settings ---------- */
+const CODE=String.raw`const TOKEN = "שנה-לסיסמה", SHEET_ID = "";
+const MONTHS = ${JSON.stringify(MONTHS)};
+const sheet_ = () => SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+const out_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const iso_ = (v, tz, full) => v instanceof Date ? (full ? v.toISOString() : Utilities.formatDate(v, tz, "yyyy-MM-dd")) : v;
+
+function doGet(e) {
+  if (e.parameter.token !== TOKEN) return out_({ error: "token" });
+  const sh = sheet_(), last = sh.getLastRow(), tz = Session.getScriptTimeZone();
+  if (sh.getMaxColumns() < 17) sh.insertColumnsAfter(sh.getMaxColumns(), 17 - sh.getMaxColumns());
+  if (!sh.isColumnHiddenByUser(17)) sh.hideColumns(17);
+  if (last < 3) return out_({ rows: [] });
+  const vals = sh.getRange(3, 1, last - 2, 17).getValues();
+  const forms = sh.getRange(3, 15, last - 2, 1).getFormulas();
+  const rows = [];
+  vals.forEach((v, i) => {
+    if (v.slice(0, 16).every(x => x === "")) return;
+    if (!v[16]) { v[16] = Utilities.getUuid(); sh.getRange(i + 3, 17).setValue(v[16]); }
+    const m = String(forms[i][0]).match(/HYPERLINK\("([^"]+)"/i);
+    rows.push({ id: v[16], v: v.slice(0, 16).map((x, j) => iso_(x, tz, j === 13)), link: m ? m[1] : "" });
+  });
+  return out_({ rows });
+}
+
+function find_(sh, id) {
+  const last = sh.getLastRow();
+  if (last < 3) return 0;
+  const ids = sh.getRange(3, 17, last - 2, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) return i + 3;
+  return 0;
+}
+
+function doPost(e) {
+  const p = JSON.parse(e.postData.contents);
+  if (p.token !== TOKEN) return out_({ error: "token" });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = sheet_(); let r = find_(sh, p.id);
+    if (p.action === "delete") { if (r) sh.deleteRow(r); return out_({ ok: 1 }); }
+    const v = p.row;
+    v[0] = v[0] ? new Date(v[0] + "T00:00:00") : ""; v[13] = new Date(v[13]);
+    if (!r) { r = Math.max(3, sh.getLastRow() + 1); sh.getRange(r, 17).setValue(p.id); }
+    sh.getRange(r, 1, 1, 14).setValues([v.slice(0, 14)]);
+    sh.getRange(r, 16).setValue(v[15] || "");
+    if (p.image) {
+      const gf = (n, par) => { const i = par.getFoldersByName(n); return i.hasNext() ? i.next() : par.createFolder(n); };
+      const f = gf(MONTHS[v[13].getMonth()], gf("" + v[13].getFullYear(), gf('קבלות מע"מ', DriveApp.getRootFolder())));
+      const file = f.createFile(Utilities.newBlob(Utilities.base64Decode(p.image), "image/jpeg", p.name));
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      sh.getRange(r, 15).setFormula('=HYPERLINK("' + file.getUrl() + '","קישור")');
+    }
+    return out_({ ok: 1 });
+  } finally { lock.releaseLock(); }
+}`;
+$('#code').textContent=CODE;$('#ref').onclick=()=>cfg.hook?pull():toast('הגדר כתובת Web App בהגדרות');$('#cp').onclick=()=>navigator.clipboard.writeText(CODE).then(()=>toast('הועתק'));
+function drawSet(){
+  ['mode','key','model','vat','hook','token'].forEach(k=>$('#'+k).value=cfg[k]);
+  $('#map').innerHTML=Object.keys(cfg.map).sort((a,b)=>a-b).map(p=>`<div style="margin-bottom:8px"><b>${p}%</b> <button class="b l" data-delpct="${p}" style="padding:2px 8px">הסר אחוז</button><br>${cfg.map[p].map(t=>`<span class="chip">${esc(t)}<i data-p="${p}" data-t="${esc(t)}">×</i></span>`).join('')}<input data-add="${p}" placeholder="הוסף סוג הוצאה ל-${p}% ולחץ Enter" style="margin-top:4px"></div>`).join('');
+  $('#pays').innerHTML=cfg.pays.map(t=>`<span class="chip">${esc(t)}<i data-pay="${esc(t)}">×</i></span>`).join('');
+}
+['mode','key','model','vat','hook','token'].forEach(k=>$('#'+k).onchange=e=>{cfg[k]=k==='vat'?(+e.target.value||18):e.target.value.trim();save();render();if(k==='hook'||k==='token')pull()});
+$('#set').addEventListener('click',e=>{const t=e.target.dataset;
+  if(t.p){cfg.map[t.p]=cfg.map[t.p].filter(x=>x!==t.t)}else if(t.pay){cfg.pays=cfg.pays.filter(x=>x!==t.pay)}else if(t.delpct){delete cfg.map[t.delpct]}else return;
+  save();drawSet()});
+$('#map').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.add){const v=e.target.value.trim(),p=e.target.dataset.add;if(v&&!cfg.map[p].includes(v))cfg.map[p].push(v);save();drawSet()}});
+$('#addPct').onclick=()=>{const p=+$('#newPct').value;if(p>0&&p<=100&&!cfg.map[p]){cfg.map[p]=[];save();drawSet()}$('#newPct').value=''};
+$('#addPay').onclick=()=>{const v=$('#newPay').value.trim();if(v&&!cfg.pays.includes(v)){cfg.pays.push(v);save();drawSet()}$('#newPay').value=''};
+
+/* ---------- Tabs / init ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.sec').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on');if(b.dataset.t==='recs')render()});
+$('.shutter').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#cam').click()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+drawSet();render();pull();
+</script>
+</body>
+</html>
